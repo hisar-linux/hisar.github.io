@@ -1,329 +1,1225 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>FreeFlix - Unlimited Netflix Access</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HISAR — Secure Defence Operating System | Pakistan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#040807',
+            charcoal: '#09110E',
+            panel: '#0D1714',
+            cyber: {
+              300: '#6EE7B7',
+              400: '#34D399',
+              500: '#10B981',
+              600: '#059669',
+              900: '#064E3B',
+            }
+          },
+          boxShadow: {
+            'emerald-glow': '0 0 28px -4px rgba(16, 185, 129, 0.32)',
+            'emerald-strong': '0 0 42px -2px rgba(16, 185, 129, 0.5)',
+          }
+        }
+      }
+    };
+  </script>
+
   <style>
-    /* Reset & base */
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
-
-    body, html {
-      height: 100%;
+    body {
+      background-color: #040807;
+      color: #E2E8F0;
       overflow-x: hidden;
-      background: 
-        url('https://images.unsplash.com/photo-1524985069026-dd778a71c7b4?auto=format&fit=crop&w=1280&q=80') center center / cover no-repeat,
-        linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7));
-      color: #fff;
-      scroll-behavior: smooth;
     }
 
-    body::before {
-      content: "";
-      position: fixed;
-      top: 0; left: 0; right: 0; bottom: 0;
+    .tactical-grid {
+      background-size: 40px 40px;
       background-image:
-        url('https://m.media-amazon.com/images/I/51NiGlapXlL._AC_SY445_.jpg'),
-        url('https://upload.wikimedia.org/wikipedia/en/0/0a/Avengers_Endgame_poster.jpg'),
-        url('https://upload.wikimedia.org/wikipedia/en/f/f9/TheAvengers2012Poster.jpg'),
-        url('https://upload.wikimedia.org/wikipedia/en/6/66/Inception_ver3.jpg'),
-        url('https://upload.wikimedia.org/wikipedia/en/7/7a/1917poster.jpg'),
-        url('https://upload.wikimedia.org/wikipedia/en/9/99/Black_Panther_film_poster.jpg');
-      background-position:
-        top left, top right, center top, bottom left, bottom right, center bottom;
-      background-repeat: no-repeat;
-      background-size: 20% auto;
-      filter: brightness(0.25) blur(10px);
-      z-index: -1;
-      pointer-events: none;
+        linear-gradient(to right, rgba(16, 185, 129, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(16, 185, 129, 0.04) 1px, transparent 1px);
     }
 
-    /* Container */
-    .container {
-      max-width: 1200px;
-      margin: auto;
-      padding: 2rem;
-      background-color: rgba(0,0,0,0.55);
-      border-radius: 10px;
-      box-shadow: 0 0 30px rgba(229, 9, 20, 0.5);
+    .metallic-text {
+      background: linear-gradient(180deg, #FFFFFF 0%, #E2E8F0 48%, #94A3B8 88%, #CBD5E1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
-    /* Header */
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 1rem;
-      border-bottom: 1px solid #e50914;
-      margin-bottom: 2rem;
+    .metallic-card {
+      background: linear-gradient(155deg, rgba(13, 23, 20, 0.94) 0%, rgba(6, 11, 9, 0.98) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.07), 0 14px 34px -14px rgba(0, 0, 0, 0.9);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
     }
 
-    header h1 {
-      font-size: 2.5rem;
-      color: #e50914;
-      letter-spacing: 3px;
-      user-select: none;
+    .metallic-card:hover {
+      border-color: rgba(16, 185, 129, 0.45);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.12), 0 16px 36px -12px rgba(16, 185, 129, 0.16);
     }
 
-    nav a {
-      color: #fff;
-      text-decoration: none;
-      font-weight: 600;
-      margin-left: 1.5rem;
-      transition: color 0.3s ease;
+    /* Scroll Reveal Motion */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
-    nav a:hover {
-      color: #e50914;
+    /* Shield Orbital Pulse & Radar Spin */
+    @keyframes orbitalPulse {
+      0%, 100% { filter: drop-shadow(0 0 8px rgba(16, 185, 129, 0.55)); }
+      50% { filter: drop-shadow(0 0 18px rgba(52, 211, 153, 0.95)); }
+    }
+    .orbital-arc-glow {
+      animation: orbitalPulse 3.4s ease-in-out infinite;
     }
 
-    /* Hero Section */
-    .hero {
-      text-align: center;
-      margin-bottom: 3rem;
+    @keyframes radarSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .radar-sweep {
+      animation: radarSpin 14s linear infinite;
     }
 
-    .hero h2 {
-      font-size: 3rem;
-      margin-bottom: 1rem;
-      letter-spacing: 1.5px;
-      text-shadow: 0 0 12px #e50914;
+    /* Animated SVG Packet Flow */
+    @keyframes flowDash {
+      to { stroke-dashoffset: -24; }
+    }
+    .data-stream {
+      stroke-dasharray: 6 6;
+      animation: flowDash 0.9s linear infinite;
     }
 
-    .hero p {
-      font-size: 1.3rem;
-      margin-bottom: 2rem;
-      color: #ddd;
-      max-width: 700px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .btn-primary {
-      background-color: #e50914;
-      color: #fff;
-      border: none;
-      padding: 1rem 3rem;
-      font-size: 1.2rem;
-      font-weight: 700;
-      border-radius: 50px;
+    /* Custom Range Scrubber for Motion Reels */
+    input[type="range"].reel-scrubber {
+      -webkit-appearance: none;
+      appearance: none;
+      background: rgba(30, 41, 59, 0.9);
+      height: 5px;
+      border-radius: 999px;
       cursor: pointer;
-      box-shadow: 0 5px 15px rgba(229, 9, 20, 0.7);
-      text-decoration: none;
-      display: inline-block;
-      transition: background-color 0.3s ease;
     }
-
-    .btn-primary:hover {
-      background-color: #b00611;
-      box-shadow: 0 7px 20px rgba(176, 6, 17, 0.9);
-    }
-
-    /* Sections */
-    section {
-      margin-bottom: 4rem;
-    }
-
-    section h3 {
-      font-size: 2rem;
-      margin-bottom: 1.5rem;
-      border-bottom: 3px solid #e50914;
-      display: inline-block;
-      padding-bottom: 0.25rem;
-      user-select: none;
-    }
-
-    /* About Section */
-    #about p {
-      font-size: 1.1rem;
-      line-height: 1.6;
-      max-width: 850px;
-      margin: 0 auto;
-      color: #ddd;
-    }
-
-    /* Features Section */
-    #features {
-      display: grid;
-      grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
-      gap: 2rem;
-    }
-
-    .feature-card {
-      background: rgba(255, 255, 255, 0.1);
-      padding: 1.5rem;
-      border-radius: 8px;
-      box-shadow: 0 0 10px rgba(229, 9, 20, 0.5);
-      transition: transform 0.3s ease;
-    }
-
-    .feature-card:hover {
-      transform: translateY(-10px);
-    }
-
-    .feature-card h4 {
-      margin-bottom: 1rem;
-      color: #e50914;
-      font-size: 1.3rem;
-    }
-
-    .feature-card p {
-      font-size: 1rem;
-      color: #eee;
-      line-height: 1.4;
-    }
-
-    /* How It Works Section */
-    #how-it-works ol {
-      max-width: 700px;
-      margin: 0 auto;
-      font-size: 1.1rem;
-      line-height: 1.7;
-      color: #ddd;
-      padding-left: 1.5rem;
-    }
-
-    /* Contact Section */
-    #contact form {
-      max-width: 600px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 1.2rem;
-    }
-
-    #contact input, 
-    #contact textarea {
-      padding: 0.75rem 1rem;
-      border-radius: 6px;
-      border: none;
-      font-size: 1rem;
-      resize: none;
-      font-family: inherit;
-    }
-
-    #contact textarea {
-      min-height: 120px;
-    }
-
-    #contact button {
-      background-color: #e50914;
-      color: white;
-      border: none;
-      padding: 1rem;
-      font-size: 1.1rem;
-      font-weight: 700;
-      border-radius: 50px;
-      cursor: pointer;
-      box-shadow: 0 5px 15px rgba(229, 9, 20, 0.7);
-      transition: background-color 0.3s ease;
-    }
-
-    #contact button:hover {
-      background-color: #b00611;
-      box-shadow: 0 7px 20px rgba(176, 6, 17, 0.9);
-    }
-
-    /* Footer */
-    footer {
-      text-align: center;
-      padding: 1rem 0;
-      font-size: 0.9rem;
-      color: #bbb;
-      user-select: none;
-      letter-spacing: 1px;
-      margin-top: 3rem;
-    }
-
-    /* Responsive */
-    @media (max-width: 700px) {
-      header {
-        flex-direction: column;
-        gap: 1rem;
-      }
-      nav a {
-        margin-left: 0;
-        margin-right: 1rem;
-      }
-      .hero h2 {
-        font-size: 2.2rem;
-      }
+    input[type="range"].reel-scrubber::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #10B981;
+      border: 2px solid #ECFDF5;
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.8);
     }
   </style>
 </head>
-<body>
-  <div class="container">
-    <header>
-      <h1>FreeFlix</h1>
-      <nav>
-        <a href="#about">About Us</a>
-        <a href="#features">Features</a>
-        <a href="#how-it-works">How It Works</a>
-        <a href="#contact">Contact</a>
+<body class="font-sans antialiased selection:bg-cyber-500/30 selection:text-cyber-300">
+
+  <!-- ===================================================================== -->
+  <!-- 1. STICKY HEADER                                                      -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 w-full bg-obsidian/85 backdrop-blur-xl border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
+      <a href="#hero" class="flex items-center gap-3 group">
+        <div class="w-9 h-10 flex-shrink-0 transition-transform duration-300 group-hover:scale-105">
+          <svg viewBox="0 0 120 135" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+            <defs>
+              <linearGradient id="navMetal" x1="15" y1="8" x2="105" y2="125" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFFFFF"/>
+                <stop offset="50%" stop-color="#94A3B8"/>
+                <stop offset="100%" stop-color="#475569"/>
+              </linearGradient>
+              <linearGradient id="navArc" x1="10" y1="95" x2="112" y2="38" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#065F46"/>
+                <stop offset="50%" stop-color="#10B981"/>
+                <stop offset="100%" stop-color="#6EE7B7"/>
+              </linearGradient>
+            </defs>
+            <path d="M60 6L108 28V74C108 102 86 119 60 129C34 119 12 102 12 74V28L60 6Z" fill="#08120F" stroke="url(#navMetal)" stroke-width="5"/>
+            <path d="M63 23.5C57.5 23.5 53 28 53 33.5C53 39 57.5 43.5 63 43.5C60.2 42.3 58.3 39.6 58.3 36.4C58.3 32.1 61.8 28.6 66.1 28.6C67.4 28.6 68.6 28.9 69.7 29.5C68.2 25.9 65.8 23.5 63 23.5Z" fill="#F8FAFC"/>
+            <polygon points="68,25 69.2,27.5 72,27.8 69.9,29.7 70.5,32.4 68,31 65.5,32.4 66.1,29.7 64,27.8 66.8,27.5" fill="#F8FAFC"/>
+            <path d="M35 48H49V66H71V48H85V102H71V80H49V102H35V48Z" fill="url(#navMetal)"/>
+            <path d="M8 94C24 85 78 65 114 39C94 64 46 88 12 103L8 94Z" fill="url(#navArc)" class="orbital-arc-glow"/>
+          </svg>
+        </div>
+        <div>
+          <span class="font-black tracking-[0.2em] text-lg metallic-text block leading-none">HISAR</span>
+          <span class="text-[10px] font-mono tracking-[0.14em] text-cyber-400 uppercase">Defence Secure OS • Pakistan</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-xs font-medium text-slate-300">
+        <a href="#reels" class="hover:text-cyber-400 transition-colors">System Reels</a>
+        <a href="#charts" class="hover:text-cyber-400 transition-colors">TCB & Telemetry</a>
+        <a href="#architecture" class="hover:text-cyber-400 transition-colors">6-Layer Stack</a>
+        <a href="#gate" class="hover:text-cyber-400 transition-colors">Policy Gate</a>
+        <a href="#roadmap" class="hover:text-cyber-400 transition-colors">Roadmap</a>
       </nav>
-    </header>
 
-    <section class="hero">
-      <h2>Unlimited Netflix Access for Everyone</h2>
-      <p>FreeFlix provides you with safe, secure, and affordable access to Netflix’s vast library of movies and series. No hidden fees. No hassle. Just pure entertainment.</p>
-      <a href="login.html" class="btn-primary">Get Started Now</a>
-    </section>
-
-    <section id="about">
-      <h3>About FreeFlix</h3>
-      <p>
-        Established in 2023, FreeFlix is a pioneering company dedicated to bringing the best of Netflix to users around the globe. We leverage advanced technologies and partnerships to provide seamless, reliable, and affordable Netflix streaming access — all within a secure and user-friendly platform.
-      </p>
-    </section>
-
-    <section id="features">
-      <h3>Features</h3>
-      <div class="feature-card">
-        <h4>Wide Netflix Access</h4>
-        <p>Enjoy unrestricted access to Netflix’s entire library of movies, shows, and documentaries without geographical restrictions.</p>
+      <div class="flex items-center gap-2.5">
+        <button onclick="openSpecModal()" class="px-3.5 py-2 rounded-lg text-xs font-mono font-semibold bg-cyber-500/15 hover:bg-cyber-500/25 text-cyber-300 border border-cyber-500/40 transition-all">
+          SPEC v0.1
+        </button>
       </div>
-      <div class="feature-card">
-        <h4>High-Speed Streaming</h4>
-        <p>Experience buffer-free streaming with our optimized servers designed to handle high traffic and deliver quality video.</p>
-      </div>
-      <div class="feature-card">
-        <h4>Multiple Device Support</h4>
-        <p>Stream on any device you prefer — smartphones, tablets, smart TVs, or desktops — all with a single account.</p>
-      </div>
-      <div class="feature-card">
-        <h4>Secure & Private</h4>
-        <p>Your privacy is our priority. We ensure secure connections and data protection with end-to-end encryption.</p>
-      </div>
-    </section>
+    </div>
+  </header>
 
-    <section id="how-it-works">
-      <h3>How It Works</h3>
-      <ol>
-        <li>Sign up and create your FreeFlix account with simple steps.</li>
-        <li>Choose your preferred subscription plan tailored to your needs.</li>
-        <li>Access Netflix content through our proprietary streaming portal or supported devices.</li>
-        <li>Enjoy unlimited streaming with dedicated customer support available 24/7.</li>
-      </ol>
-    </section>
+  <!-- ===================================================================== -->
+  <!-- 2. HERO SECTION: EMBLEM + LIVE NETWORK HORIZON                        -->
+  <!-- ===================================================================== -->
+  <section id="hero" class="relative min-h-[84vh] flex items-center overflow-hidden tactical-grid border-b border-slate-800/80">
+    <canvas id="heroCanvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+    <div class="absolute inset-0 bg-gradient-to-b from-obsidian/30 via-obsidian/65 to-obsidian pointer-events-none"></div>
 
-    <section id="contact">
-      <h3>Contact Us</h3>
-      <form action="#" method="post">
-        <input type="text" name="name" placeholder="Your Full Name" required />
-        <input type="email" name="email" placeholder="Your Email Address" required />
-        <textarea name="message" placeholder="Your Message" required></textarea>
-        <button type="submit">Send Message</button>
-      </form>
-    </section>
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 w-full">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        
+        <!-- Emblem Column -->
+        <div class="lg:col-span-5 flex flex-col items-center">
+          <div class="relative w-60 sm:w-72 aspect-[120/138] flex items-center justify-center">
+            <!-- Rotating Tactical Radar Ring -->
+            <svg viewBox="0 0 260 260" class="absolute inset-0 w-full h-full radar-sweep opacity-40 pointer-events-none">
+              <circle cx="130" cy="130" r="122" stroke="#10B981" stroke-width="1" stroke-dasharray="14 8 3 8" fill="none"/>
+            </svg>
+
+            <!-- Flagship HISAR Metallic Shield SVG -->
+            <svg viewBox="0 0 240 276" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full drop-shadow-[0_24px_48px_rgba(0,0,0,0.95)]">
+              <defs>
+                <linearGradient id="shieldBevel" x1="25" y1="12" x2="215" y2="260" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FFFFFF"/>
+                  <stop offset="32%" stop-color="#CBD5E1"/>
+                  <stop offset="68%" stop-color="#475569"/>
+                  <stop offset="100%" stop-color="#E2E8F0"/>
+                </linearGradient>
+                <linearGradient id="shieldCore" x1="120" y1="20" x2="120" y2="254" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#0F211B"/>
+                  <stop offset="60%" stop-color="#060C0A"/>
+                  <stop offset="100%" stop-color="#020504"/>
+                </linearGradient>
+                <linearGradient id="hMetal" x1="68" y1="90" x2="172" y2="212" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FFFFFF"/>
+                  <stop offset="48%" stop-color="#CBD5E1"/>
+                  <stop offset="80%" stop-color="#64748B"/>
+                  <stop offset="100%" stop-color="#E2E8F0"/>
+                </linearGradient>
+                <linearGradient id="cyberSwoosh" x1="14" y1="198" x2="228" y2="78" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#064E3B"/>
+                  <stop offset="45%" stop-color="#10B981"/>
+                  <stop offset="100%" stop-color="#A7F3D0"/>
+                </linearGradient>
+              </defs>
+
+              <path d="M120 12L216 54V148C216 206 173 242 120 264C67 242 24 206 24 148V54L120 12Z" fill="url(#shieldCore)" stroke="url(#shieldBevel)" stroke-width="8"/>
+              <path d="M120 25L203 61V146C203 196 165 229 120 249C75 229 37 196 37 146V61L120 25Z" stroke="#10B981" stroke-opacity="0.35" stroke-width="1.5"/>
+
+              <!-- Crescent & Star -->
+              <path d="M124 44C112.4 44 103 53.4 103 65C103 76.6 112.4 86 124 86C118.1 83.5 114 77.7 114 70.9C114 61.9 121.3 54.6 130.3 54.6C133.1 54.6 135.7 55.3 138 56.5C134.8 49.1 129.8 44 124 44Z" fill="#F8FAFC"/>
+              <polygon points="135,47 137.4,52.2 143.1,52.8 138.8,56.7 140.1,62.3 135,59.3 129.9,62.3 131.2,56.7 126.9,52.8 132.6,52.2" fill="#F8FAFC"/>
+
+              <!-- Bold Chiseled H -->
+              <path d="M68 96H98V134H142V96H172V208H142V162H98V208H68V96Z" fill="url(#hMetal)"/>
+              <path d="M73 101H93V139H147V101H167V203H147V157H93V203H73V101Z" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1"/>
+
+              <!-- Orbital Cyber-Green Arc -->
+              <path d="M22 182C10 198 14 214 34 218" stroke="#059669" stroke-width="5" stroke-linecap="round" opacity="0.75"/>
+              <path d="M18 192C58 175 154 134 226 80C196 128 106 178 30 212C20 216 12 204 18 192Z" fill="url(#cyberSwoosh)" class="orbital-arc-glow"/>
+            </svg>
+          </div>
+          <div class="mt-3 font-mono text-xs tracking-[0.32em] text-cyber-400 font-bold uppercase text-center">
+            STRONGER SECURITY. SAFER PAKISTAN.
+          </div>
+        </div>
+
+        <!-- Product Headline & Core Telemetry Pillars -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyber-900/50 border border-cyber-500/40 text-cyber-300 text-xs font-mono">
+            <span class="w-2 h-2 rounded-full bg-cyber-400 animate-pulse"></span>
+            <span>LINUX FIRE DEFENSE DEPARTMENT • SOVEREIGN OS</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.06]">
+            <span class="metallic-text block tracking-[0.14em]">HISAR</span>
+            <span class="text-xl sm:text-2xl lg:text-3xl font-bold text-slate-200 mt-2 block tracking-normal">
+              Formally Verified Microkernel. Owner-Controlled Execution.
+            </span>
+          </h1>
+
+          <p class="text-sm sm:text-base text-slate-300 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+            Purpose-built operating system for fixed-hardware defence appliances—cross-domain guards, tactical gateways, and cryptographic units. Zero ring-0 drivers. Zero ambient authority.
+          </p>
+
+          <!-- 4 Crisp Metric Tiles -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+            <div class="metallic-card rounded-xl p-3.5 text-left">
+              <div class="font-mono text-xs text-slate-400">KERNEL TCB</div>
+              <div class="text-xl font-black text-cyber-400 mt-0.5">~10k LOC</div>
+              <div class="text-[11px] text-slate-400">seL4 Proven</div>
+            </div>
+            <div class="metallic-card rounded-xl p-3.5 text-left">
+              <div class="font-mono text-xs text-slate-400">USER SPACE</div>
+              <div class="text-xl font-black text-white mt-0.5">100% Rust</div>
+              <div class="text-[11px] text-slate-400">Cap-Confined</div>
+            </div>
+            <div class="metallic-card rounded-xl p-3.5 text-left">
+              <div class="font-mono text-xs text-slate-400">CRYPTO</div>
+              <div class="text-xl font-black text-cyber-400 mt-0.5">NIST PQC</div>
+              <div class="text-[11px] text-slate-400">ML-KEM + ML-DSA</div>
+            </div>
+            <div class="metallic-card rounded-xl p-3.5 text-left">
+              <div class="font-mono text-xs text-slate-400">GUARD RATE</div>
+              <div class="text-xl font-black text-white mt-0.5">≥ 80%</div>
+              <div class="text-[11px] text-slate-400">1 GbE Line Target</div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+            <a href="#reels" class="px-5 py-3 rounded-xl font-semibold text-xs sm:text-sm bg-cyber-500 hover:bg-cyber-400 text-obsidian shadow-emerald-strong transition-all flex items-center gap-2">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              <span>Watch Live Architecture Reels</span>
+            </a>
+            <a href="#gate" class="px-5 py-3 rounded-xl font-semibold text-xs sm:text-sm bg-panel hover:bg-slate-800 text-white border border-slate-700 hover:border-cyber-500/50 transition-all">
+              Test Policy Gate
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3. INTERACTIVE MOTION-GRAPHIC "VIDEO" REELS (2 PLAYABLE SIMULATIONS)  -->
+  <!-- ===================================================================== -->
+  <section id="reels" class="py-16 sm:py-20 bg-charcoal/50 border-b border-slate-800/80 reveal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <div class="text-xs font-mono uppercase tracking-[0.2em] text-cyber-400">Live Architectural Motion Reels</div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">How HISAR Boots, Isolates & Defends</h2>
+        </div>
+        <div class="text-xs font-mono text-slate-400">Interactive 60fps Hardware-to-Kernel Simulation</div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        
+        <!-- REEL 1: BOOT-TO-ATTESTED-STATE & FAULT CONTAINMENT -->
+        <div class="metallic-card rounded-2xl overflow-hidden flex flex-col">
+          <div class="px-5 py-3.5 border-b border-slate-800 flex items-center justify-between bg-obsidian/70">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-cyber-400 animate-ping"></span>
+              <span class="font-mono text-xs font-bold text-white">REEL 01 • MEASURED BOOT & CAPABILITY CONTAINMENT</span>
+            </div>
+            <span id="reel1Time" class="font-mono text-xs text-cyber-400">00:00 / 00:12</span>
+          </div>
+
+          <!-- Canvas Video Screen -->
+          <div class="relative aspect-video bg-obsidian">
+            <canvas id="reel1Canvas" class="w-full h-full block"></canvas>
+          </div>
+
+          <!-- Video Controls Bar -->
+          <div class="p-4 bg-obsidian/90 border-t border-slate-800 space-y-3">
+            <div class="flex items-center gap-3">
+              <button id="reel1PlayBtn" class="w-9 h-9 rounded-lg bg-cyber-500/20 hover:bg-cyber-500/30 border border-cyber-500/50 text-cyber-300 flex items-center justify-center transition-colors" aria-label="Play or Pause Reel 1">
+                <svg id="reel1Icon" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+              </button>
+              <input id="reel1Scrub" type="range" min="0" max="1000" value="0" class="reel-scrubber flex-1" />
+            </div>
+            <div class="flex flex-wrap gap-1.5 text-[11px] font-mono">
+              <button onclick="seekReel(1, 0)" class="px-2 py-1 rounded bg-slate-900 hover:bg-slate-800 text-slate-300">01. TPM Boot</button>
+              <button onclick="seekReel(1, 0.30)" class="px-2 py-1 rounded bg-slate-900 hover:bg-slate-800 text-slate-300">02. seL4 Root Task</button>
+              <button onclick="seekReel(1, 0.60)" class="px-2 py-1 rounded bg-slate-900 hover:bg-slate-800 text-slate-300">03. Driver Crash Blocked</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- REEL 2: CROSS-DOMAIN GUARD & HYBRID POST-QUANTUM HANDSHAKE -->
+        <div class="metallic-card rounded-2xl overflow-hidden flex flex-col">
+          <div class="px-5 py-3.5 border-b border-slate-800 flex items-center justify-between bg-obsidian/70">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-cyber-400 animate-ping"></span>
+              <span class="font-mono text-xs font-bold text-white">REEL 02 • CROSS-DOMAIN GUARD & PQC SEAL</span>
+            </div>
+            <span id="reel2Time" class="font-mono text-xs text-cyber-400">00:00 / 00:12</span>
+          </div>
+
+          <!-- Canvas Video Screen -->
+          <div class="relative aspect-video bg-obsidian">
+            <canvas id="reel2Canvas" class="w-full h-full block"></canvas>
+          </div>
+
+          <!-- Video Controls Bar -->
+          <div class="p-4 bg-obsidian/90 border-t border-slate-800 space-y-3">
+            <div class="flex items-center gap-3">
+              <button id="reel2PlayBtn" class="w-9 h-9 rounded-lg bg-cyber-500/20 hover:bg-cyber-500/30 border border-cyber-500/50 text-cyber-300 flex items-center justify-center transition-colors" aria-label="Play or Pause Reel 2">
+                <svg id="reel2Icon" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+              </button>
+              <input id="reel2Scrub" type="range" min="0" max="1000" value="0" class="reel-scrubber flex-1" />
+            </div>
+            <div class="flex flex-wrap gap-1.5 text-[11px] font-mono">
+              <button onclick="seekReel(2, 0)" class="px-2 py-1 rounded bg-slate-900 hover:bg-slate-800 text-slate-300">01. Strip Covert Bytes</button>
+              <button onclick="seekReel(2, 0.35)" class="px-2 py-1 rounded bg-slate-900 hover:bg-slate-800 text-slate-300">02. Clean Re-Serialise</button>
+              <button onclick="seekReel(2, 0.68)" class="px-2 py-1 rounded bg-slate-900 hover:bg-slate-800 text-slate-300">03. ML-KEM-1024 Seal</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 4. ANIMATED CHARTS: TCB SURFACE & LIVE KERNEL TELEMETRY               -->
+  <!-- ===================================================================== -->
+  <section id="charts" class="py-16 sm:py-20 bg-obsidian tactical-grid border-b border-slate-800/80 reveal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div>
+        <div class="text-xs font-mono uppercase tracking-[0.2em] text-cyber-400">Quantitative Assurance Metrics</div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Trusted Computing Base & Real-Time Telemetry</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- CHART 1: INTERACTIVE SVG TCB COMPARISON CHART -->
+        <div class="lg:col-span-5 metallic-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <h3 class="font-bold text-white text-base">Privileged Kernel Code Surface</h3>
+              <div class="flex rounded-lg bg-obsidian p-1 border border-slate-800 text-[11px] font-mono">
+                <button onclick="setTcbMode('loc')" id="tcbBtnLoc" class="px-2.5 py-1 rounded bg-cyber-500/20 text-cyber-300 font-semibold">Ring-0 LOC</button>
+                <button onclick="setTcbMode('drivers')" id="tcbBtnDrv" class="px-2.5 py-1 rounded text-slate-400 hover:text-white">Ring-0 Drivers</button>
+              </div>
+            </div>
+            <p id="tcbSubtitle" class="text-xs text-slate-400 mb-6">Lines of code executing with unrestricted hardware privilege.</p>
+
+            <!-- Animated SVG Bar Chart -->
+            <div class="space-y-5" id="tcbBarsContainer">
+              <!-- Populated & animated via JS -->
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono">
+            <span class="text-slate-400">Kernel Proof Status</span>
+            <span class="text-cyber-400 font-bold">Isabelle/HOL Machine-Checked</span>
+          </div>
+        </div>
+
+        <!-- CHART 2: LIVE ANIMATED CANVAS TELEMETRY CHART -->
+        <div class="lg:col-span-7 metallic-card rounded-2xl p-6 flex flex-col justify-between">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <div>
+              <h3 class="font-bold text-white text-base">Live seL4 MCS & Cross-Domain Guard Telemetry</h3>
+              <p class="text-xs text-slate-400">Simulated benchmark profile (Section XIII acceptance targets)</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 text-[11px] font-mono">
+              <button onclick="setTelemetryProfile('normal')" id="telBtn-normal" class="tel-btn px-2.5 py-1.5 rounded-lg bg-cyber-500/20 text-cyber-300 border border-cyber-500/40">Normal Ops</button>
+              <button onclick="setTelemetryProfile('burst')" id="telBtn-burst" class="tel-btn px-2.5 py-1.5 rounded-lg bg-obsidian text-slate-400 border border-slate-800 hover:text-white">1GbE Guard Burst</button>
+              <button onclick="setTelemetryProfile('fault')" id="telBtn-fault" class="tel-btn px-2.5 py-1.5 rounded-lg bg-obsidian text-slate-400 border border-slate-800 hover:text-white">Fault Injection</button>
+            </div>
+          </div>
+
+          <!-- Live Telemetry Canvas -->
+          <div class="relative h-56 w-full bg-obsidian rounded-xl border border-slate-800/90 overflow-hidden">
+            <canvas id="telemetryChartCanvas" class="w-full h-full block"></canvas>
+          </div>
+
+          <!-- Live Readout Strip -->
+          <div class="grid grid-cols-3 gap-3 mt-4 pt-3 border-t border-slate-800/80 font-mono text-xs">
+            <div>
+              <span class="text-slate-500 block text-[10px]">IPC ROUND-TRIP</span>
+              <span id="readoutIpc" class="text-cyber-400 font-bold">0.84 µs</span>
+            </div>
+            <div>
+              <span class="text-slate-500 block text-[10px]">GUARD THROUGHPUT</span>
+              <span id="readoutThroughput" class="text-white font-bold">860 Mbps</span>
+            </div>
+            <div>
+              <span class="text-slate-500 block text-[10px]">DOMAIN ISOLATION</span>
+              <span id="readoutIsolation" class="text-cyber-400 font-bold">0 LEAKS • INTACT</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 5. COMPACT 6-LAYER ARCHITECTURE & DATA-FLOW DIAGRAM                   -->
+  <!-- ===================================================================== -->
+  <section id="architecture" class="py-16 sm:py-20 bg-charcoal/50 border-b border-slate-800/80 reveal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <div class="text-xs font-mono uppercase tracking-[0.2em] text-cyber-400">Section IV • Privilege Separation</div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Six-Layer Defence Stack</h2>
+        </div>
+        <span class="text-xs font-mono text-amber-300 bg-amber-500/10 border border-amber-500/30 px-3 py-1 rounded-lg self-start">
+          Only Layers 1 & 2 Run With Hardware Privilege
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div id="layerButtons" class="lg:col-span-6 space-y-2.5"></div>
+        <div id="layerInspector" class="lg:col-span-6 metallic-card rounded-2xl p-6 sm:p-7"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 6. INTERACTIVE OWNER-SIGNED POLICY GATE & HYBRID CRYPTO               -->
+  <!-- ===================================================================== -->
+  <section id="gate" class="py-16 sm:py-20 bg-obsidian tactical-grid border-b border-slate-800/80 reveal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Left: Interactive Policy Gate Simulator -->
+        <div class="lg:col-span-7 metallic-card rounded-2xl p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
+            <div>
+              <span class="text-[11px] font-mono text-cyber-400 uppercase font-bold">Section VIII • Live Verifier</span>
+              <h3 class="text-lg font-bold text-white">Owner-Signed Manifest Gate</h3>
+            </div>
+            <div class="flex flex-wrap gap-1.5 text-[11px] font-mono">
+              <button onclick="runGateTest('valid')" id="gateBtn-valid" class="gate-btn px-2.5 py-1.5 rounded-lg bg-cyber-500/20 text-cyber-300 border border-cyber-500/50">✓ 3/5 Quorum</button>
+              <button onclick="runGateTest('tamper')" id="gateBtn-tamper" class="gate-btn px-2.5 py-1.5 rounded-lg bg-obsidian text-slate-300 border border-slate-700">✕ Tampered ELF</button>
+              <button onclick="runGateTest('cap')" id="gateBtn-cap" class="gate-btn px-2.5 py-1.5 rounded-lg bg-obsidian text-slate-300 border border-slate-700">✕ Unlisted Net Cap</button>
+              <button onclick="runGateTest('rollback')" id="gateBtn-rollback" class="gate-btn px-2.5 py-1.5 rounded-lg bg-obsidian text-slate-300 border border-slate-700">✕ Rollback</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <pre id="manifestSnippet" class="p-3.5 rounded-xl bg-obsidian border border-slate-800 font-mono text-[11px] text-slate-300 overflow-x-auto leading-relaxed"></pre>
+            <div class="flex flex-col justify-between p-3.5 rounded-xl bg-obsidian border border-slate-800 font-mono text-[11px]">
+              <div id="gateLogs" class="space-y-2"></div>
+              <div id="gateVerdict" class="mt-4 pt-2.5 border-t border-slate-800 font-bold text-cyber-400"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Hybrid Post-Quantum & Crypto-Agility Matrix -->
+        <div class="lg:col-span-5 metallic-card rounded-2xl p-6 space-y-4">
+          <div>
+            <span class="text-[11px] font-mono text-cyber-400 uppercase font-bold">Section VII • NIST PQC Hybrid</span>
+            <h3 class="text-lg font-bold text-white">Crypto-Agile Service Matrix</h3>
+            <p class="text-xs text-slate-400 mt-1">Apps request policy classes—never raw algorithms. Algorithms swap via signed policy without recompiling.</p>
+          </div>
+
+          <div class="space-y-2.5 text-xs">
+            <div class="p-3 rounded-xl bg-obsidian border border-slate-800 flex items-center justify-between gap-2">
+              <span class="text-slate-300 font-semibold">Key Exchange</span>
+              <span class="font-mono text-cyber-300">X25519 + ML-KEM-1024</span>
+            </div>
+            <div class="p-3 rounded-xl bg-obsidian border border-slate-800 flex items-center justify-between gap-2">
+              <span class="text-slate-300 font-semibold">Policy Signatures</span>
+              <span class="font-mono text-cyber-300">Ed25519 + ML-DSA-87</span>
+            </div>
+            <div class="p-3 rounded-xl bg-obsidian border border-slate-800 flex items-center justify-between gap-2">
+              <span class="text-slate-300 font-semibold">Firmware / Boot</span>
+              <span class="font-mono text-cyber-300">LMS / XMSS (Stateful)</span>
+            </div>
+            <div class="p-3 rounded-xl bg-obsidian border border-slate-800 flex items-center justify-between gap-2">
+              <span class="text-slate-300 font-semibold">Root of Trust</span>
+              <span class="font-mono text-cyber-300">SLH-DSA (Stateless Hash)</span>
+            </div>
+            <div class="p-3 rounded-xl bg-obsidian border border-slate-800 flex items-center justify-between gap-2">
+              <span class="text-slate-300 font-semibold">Entropy Source</span>
+              <span class="font-mono text-cyber-300">Hardware TRNG + QRNG</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 7. ANIMATED 5-YEAR DELIVERY & ASSURANCE ROADMAP CHART                 -->
+  <!-- ===================================================================== -->
+  <section id="roadmap" class="py-16 sm:py-20 bg-charcoal/50 reveal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <div class="text-xs font-mono uppercase tracking-[0.2em] text-cyber-400">Section XII • ARM64 & RISC-V Reference Plan</div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Five-Year Program & Certification Timeline</h2>
+        </div>
+        <span class="text-xs font-mono text-slate-400">Target: Common Criteria (ISO/IEC 15408) & FIPS 140-3</span>
+      </div>
+
+      <!-- Animated Horizontal Gantt Chart -->
+      <div class="metallic-card rounded-2xl p-6 sm:p-8 space-y-6">
+        <div class="grid grid-cols-5 text-[11px] font-mono text-slate-500 border-b border-slate-800 pb-2">
+          <span>YEAR 1</span>
+          <span>YEAR 2</span>
+          <span>YEAR 3</span>
+          <span>YEAR 4</span>
+          <span class="text-right">YEAR 5</span>
+        </div>
+
+        <div class="space-y-5" id="roadmapChart">
+          <!-- Phase 1 -->
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs font-mono">
+              <span class="text-white font-bold">Phase 1: Foundations (M1–M9 • 8–12 Eng)</span>
+              <span class="text-cyber-400">Reproducible Build • Measured Boot • Root Task • sDDF Drivers</span>
+            </div>
+            <div class="w-full h-3 bg-obsidian rounded-full overflow-hidden border border-slate-800">
+              <div class="roadmap-bar h-full bg-gradient-to-r from-cyber-600 to-cyber-400 rounded-full transition-all duration-1000" data-width="18%" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <!-- Phase 2 -->
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs font-mono">
+              <span class="text-white font-bold">Phase 2: Core Product (M10–M24 • 15–25 Eng)</span>
+              <span class="text-cyber-300">Rust Net/Storage • Hybrid PQC Service • Cross-Domain Guard</span>
+            </div>
+            <div class="w-full h-3 bg-obsidian rounded-full overflow-hidden border border-slate-800 flex">
+              <div style="width: 15%;"></div>
+              <div class="roadmap-bar h-full bg-gradient-to-r from-cyber-500 to-emerald-300 rounded-full transition-all duration-1000 delay-150" data-width="27%" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <!-- Phase 3 -->
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs font-mono">
+              <span class="text-white font-bold">Phase 3: Hardening & Pilot (M25–M36 • 20–30 Eng)</span>
+              <span class="text-slate-300">External Red Team • 100 CPU-Day Fuzzing • Tier-2 Proofs • User Pilot</span>
+            </div>
+            <div class="w-full h-3 bg-obsidian rounded-full overflow-hidden border border-slate-800 flex">
+              <div style="width: 40%;"></div>
+              <div class="roadmap-bar h-full bg-gradient-to-r from-slate-400 to-white rounded-full transition-all duration-1000 delay-300" data-width="22%" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <!-- Phase 4 -->
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs font-mono">
+              <span class="text-white font-bold">Phase 4: Formal Assurance (M37–M60 • 20–40 Eng)</span>
+              <span class="text-cyber-400">Common Criteria Lab Eval • FIPS 140-3 Crypto Validation</span>
+            </div>
+            <div class="w-full h-3 bg-obsidian rounded-full overflow-hidden border border-slate-800 flex">
+              <div style="width: 60%;"></div>
+              <div class="roadmap-bar h-full bg-gradient-to-r from-cyber-600 via-cyber-400 to-white rounded-full transition-all duration-1000 delay-500" data-width="40%" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 8. FOOTER                                                             -->
+  <!-- ===================================================================== -->
+  <footer class="bg-obsidian border-t border-slate-800/90 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span class="font-black tracking-[0.2em] text-base metallic-text">HISAR</span>
+        <span class="text-slate-600">|</span>
+        <span class="font-mono text-xs text-cyber-400">STRONGER SECURITY. SAFER PAKISTAN.</span>
+      </div>
+      <div class="font-mono text-[11px] text-slate-500">
+        seL4 Microkernel • Rust Capability User Space • NIST Post-Quantum
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- CONCISE TECHNICAL SPEC MODAL                                          -->
+  <!-- ===================================================================== -->
+  <div id="specModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+    <div class="bg-charcoal border border-slate-700 rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl">
+      <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-mono text-cyber-400 uppercase">Architecture Brief • Draft v0.1</span>
+          <h3 class="text-base font-bold text-white">HISAR Defence Operating System</h3>
+        </div>
+        <button onclick="closeSpecModal()" class="p-1.5 rounded-lg bg-obsidian text-slate-400 hover:text-white">✕</button>
+      </div>
+      <div class="p-6 overflow-y-auto space-y-4 text-xs sm:text-sm text-slate-300 leading-relaxed">
+        <p><strong class="text-white">Scope:</strong> Fixed-hardware defence products (cross-domain guards, secure gateways, cryptographic appliances, embedded communications units). Excludes general-purpose desktop bloat.</p>
+        <p><strong class="text-white">Kernel & Isolation:</strong> Pinned seL4 MCS microkernel (~10k LOC, Isabelle/HOL verified). All drivers, filesystems, and network stacks run in isolated Rust user-space components bounded by CNode capabilities and hardware IOMMU windows.</p>
+        <p><strong class="text-white">Owner Execution:</strong> Binaries execute only when dual-signed (Ed25519 + ML-DSA) by an offline HSM custodian quorum, listed in the active anti-rollback policy, and instantiated with exact manifest capabilities.</p>
+        <p><strong class="text-white">Post-Quantum Suite:</strong> Hybrid X25519/P-384 + ML-KEM-768/1024 key exchange, LMS/XMSS measured boot signatures, and SLH-DSA root keys behind a policy-agile crypto API.</p>
+      </div>
+    </div>
   </div>
 
-  <footer>
-    &copy; 2025 FreeFlix, Inc. All rights reserved. | <a href="#" style="color:#e50914; text-decoration:none;">Privacy Policy</a> | <a href="#" style="color:#e50914; text-decoration:none;">Terms of Service</a>
-  </footer>
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: MOTION REELS, ANIMATED CHARTS & INTERACTIVE CONTROLS      -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. SCROLL REVEAL & ROADMAP BAR TRIGGER
+    // -----------------------------------------------------------------------
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          if (entry.target.id === 'roadmap') {
+            document.querySelectorAll('.roadmap-bar').forEach(bar => {
+              bar.style.width = bar.dataset.width;
+            });
+          }
+        }
+      });
+    }, { threshold: 0.14 });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // -----------------------------------------------------------------------
+    // 2. HERO DIGITAL NETWORK & CYBER HORIZON CANVAS
+    // -----------------------------------------------------------------------
+    function initHeroCanvas() {
+      const canvas = document.getElementById('heroCanvas');
+      const ctx = canvas.getContext('2d');
+      let w, h, nodes = [];
+
+      function resize() {
+        w = canvas.width = canvas.offsetWidth;
+        h = canvas.height = canvas.offsetHeight;
+        nodes = Array.from({ length: Math.min(75, Math.floor((w * h) / 15000)) }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: (Math.random() - 0.5) * 0.35,
+          r: Math.random() * 1.6 + 0.8
+        }));
+      }
+
+      function frame() {
+        ctx.clearRect(0, 0, w, h);
+
+        // Glowing planetary horizon curve
+        const rad = Math.max(w * 0.85, 680);
+        const cx = w * 0.5;
+        const cy = h + rad * 0.79;
+        ctx.beginPath();
+        ctx.arc(cx, cy, rad, Math.PI * 1.15, Math.PI * 1.85);
+        ctx.strokeStyle = 'rgba(16, 185, 129, 0.38)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          n.x += n.vx;
+          n.y += n.vy;
+          if (n.x < 0 || n.x > w) n.vx *= -1;
+          if (n.y < 0 || n.y > h) n.vy *= -1;
+
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(52, 211, 153, 0.55)';
+          ctx.fill();
+
+          for (let j = i + 1; j < nodes.length; j++) {
+            const m = nodes[j];
+            const d = Math.hypot(n.x - m.x, n.y - m.y);
+            if (d < 130) {
+              ctx.beginPath();
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(m.x, m.y);
+              ctx.strokeStyle = `rgba(16, 185, 129, ${(1 - d / 130) * 0.22})`;
+              ctx.lineWidth = 0.8;
+              ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(frame);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      frame();
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. MOTION-GRAPHIC VIDEO REEL ENGINE (REEL 1 & REEL 2)
+    // -----------------------------------------------------------------------
+    const reels = {
+      1: { playing: true, progress: 0, duration: 12 },
+      2: { playing: true, progress: 0, duration: 12 }
+    };
+
+    function seekReel(id, normalized) {
+      reels[id].progress = normalized;
+    }
+
+    function toggleReel(id) {
+      reels[id].playing = !reels[id].playing;
+      const icon = document.getElementById(`reel${id}Icon`);
+      icon.innerHTML = reels[id].playing
+        ? '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>'
+        : '<path d="M8 5v14l11-7z"/>';
+    }
+
+    document.getElementById('reel1PlayBtn').addEventListener('click', () => toggleReel(1));
+    document.getElementById('reel2PlayBtn').addEventListener('click', () => toggleReel(2));
+    document.getElementById('reel1Scrub').addEventListener('input', (e) => seekReel(1, e.target.value / 1000));
+    document.getElementById('reel2Scrub').addEventListener('input', (e) => seekReel(2, e.target.value / 1000));
+
+    function drawReel1(ctx, w, h, p) {
+      ctx.fillStyle = '#040807';
+      ctx.fillRect(0, 0, w, h);
+
+      // Subtle grid
+      ctx.strokeStyle = 'rgba(16, 185, 129, 0.06)';
+      ctx.lineWidth = 1;
+      for (let x = 0; x < w; x += 28) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+      for (let y = 0; y < h; y += 28) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+
+      // Stage Banner
+      let stageTitle = 'STAGE 1: HARDWARE TPM MEASURED BOOT (LMS HASH CHAIN)';
+      if (p >= 0.30 && p < 0.60) stageTitle = 'STAGE 2: seL4 ROOT TASK MINTS EXACT MANIFEST CAPABILITIES';
+      if (p >= 0.60) stageTitle = 'STAGE 3: DRIVER FAULT INJECTED — CONTAINED BY seL4 CAPABILITY WALL';
+
+      ctx.fillStyle = '#10B981';
+      ctx.font = 'bold 11px "JetBrains Mono", monospace';
+      ctx.fillText(stageTitle, 18, 24);
+
+      // Draw 3 Architectural Zones
+      const boxW = (w - 64) / 3;
+      const boxY = 52;
+      const boxH = h - 88;
+
+      const zones = [
+        { title: '01. TPM + BOOT ROM', sub: 'PCR[0..4] Verified', active: p >= 0.02 },
+        { title: '02. seL4 MICROKERNEL', sub: 'CNode Cap Enforcer', active: p >= 0.25 },
+        { title: '03. RUST PARTITIONS', sub: 'Classified-A | Driver', active: p >= 0.45 }
+      ];
+
+      zones.forEach((z, idx) => {
+        const bx = 18 + idx * (boxW + 14);
+        ctx.fillStyle = z.active ? 'rgba(16, 185, 129, 0.09)' : 'rgba(15, 23, 42, 0.5)';
+        ctx.strokeStyle = z.active ? '#10B981' : '#334155';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(bx, boxY, boxW, boxH, 10);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#F8FAFC';
+        ctx.font = 'bold 11px "JetBrains Mono", monospace';
+        ctx.fillText(z.title, bx + 12, boxY + 24);
+
+        ctx.fillStyle = '#94A3B8';
+        ctx.font = '10px "JetBrains Mono", monospace';
+        ctx.fillText(z.sub, bx + 12, boxY + 42);
+      });
+
+      // Animated Trust Pulse Moving Across Boxes
+      const pulseX = 18 + Math.min(1, p * 1.4) * (w - 48);
+      ctx.beginPath();
+      ctx.arc(pulseX, boxY + boxH * 0.55, 6, 0, Math.PI * 2);
+      ctx.fillStyle = '#34D399';
+      ctx.fill();
+
+      // Stage 3 Fault Containment Simulation inside Box 3
+      const b3x = 18 + 2 * (boxW + 14);
+      // Classified Partition (Safe)
+      ctx.fillStyle = 'rgba(16, 185, 129, 0.18)';
+      ctx.strokeStyle = '#34D399';
+      ctx.strokeRect(b3x + 12, boxY + 56, boxW - 24, 34);
+      ctx.fillStyle = '#6EE7B7';
+      ctx.font = '10px "JetBrains Mono", monospace';
+      ctx.fillText('CLASSIFIED-A: INTACT', b3x + 20, boxY + 77);
+
+      // Driver Partition (Faults at p >= 0.60)
+      const isFault = p >= 0.60;
+      ctx.fillStyle = isFault ? 'rgba(244, 63, 94, 0.22)' : 'rgba(51, 65, 85, 0.3)';
+      ctx.strokeStyle = isFault ? '#F43F5E' : '#64748B';
+      ctx.strokeRect(b3x + 12, boxY + 100, boxW - 24, 34);
+      ctx.fillStyle = isFault ? '#FDA4AF' : '#CBD5E1';
+      ctx.fillText(isFault ? 'NIC DRIVER: CRASH BLOCKED' : 'NIC DRIVER: IOMMU BOUND', b3x + 20, boxY + 121);
+    }
+
+    function drawReel2(ctx, w, h, p) {
+      ctx.fillStyle = '#040807';
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.strokeStyle = 'rgba(16, 185, 129, 0.06)';
+      ctx.lineWidth = 1;
+      for (let x = 0; x < w; x += 28) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+
+      let stageTitle = 'STAGE 1: UNTRUSTED PAYLOAD INGESTED IN ZERO-NET SANDBOX';
+      if (p >= 0.35 && p < 0.68) stageTitle = 'STAGE 2: AST RE-SERIALISATION DISCARDS COVERT BYTES';
+      if (p >= 0.68) stageTitle = 'STAGE 3: HYBRID ML-KEM-1024 + X25519 SEAL & RELEASE';
+
+      ctx.fillStyle = '#10B981';
+      ctx.font = 'bold 11px "JetBrains Mono", monospace';
+      ctx.fillText(stageTitle, 18, 24);
+
+      // Pipeline Nodes
+      const midY = h * 0.54;
+      const steps = [
+        { x: w * 0.16, label: 'RAW IN', color: '#F43F5E' },
+        { x: w * 0.42, label: 'SCHEMA AST', color: '#F59E0B' },
+        { x: w * 0.68, label: 'ML-KEM-1024', color: '#10B981' },
+        { x: w * 0.88, label: 'DOMAIN OUT', color: '#34D399' }
+      ];
+
+      // Connecting Pipe
+      ctx.strokeStyle = '#1E293B';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(steps[0].x, midY);
+      ctx.lineTo(steps[3].x, midY);
+      ctx.stroke();
+
+      // Active Packet Moving Along Pipe
+      const pktX = steps[0].x + p * (steps[3].x - steps[0].x);
+      const pktColor = p < 0.35 ? '#F43F5E' : (p < 0.68 ? '#F59E0B' : '#10B981');
+
+      ctx.fillStyle = pktColor;
+      ctx.beginPath();
+      ctx.roundRect(pktX - 18, midY - 14, 36, 28, 6);
+      ctx.fill();
+
+      ctx.fillStyle = '#040807';
+      ctx.font = 'bold 9px "JetBrains Mono", monospace';
+      ctx.fillText(p < 0.35 ? 'RAW' : (p < 0.68 ? 'CLEAN' : 'PQC'), pktX - 13, midY + 3);
+
+      steps.forEach(s => {
+        ctx.fillStyle = '#09110E';
+        ctx.strokeStyle = s.color;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(s.x, midY - 46, 16, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#E2E8F0';
+        ctx.font = 'bold 10px "JetBrains Mono", monospace';
+        ctx.fillText(s.label, s.x - 30, midY - 70);
+      });
+
+      // Bottom Status Telemetry
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = '10px "JetBrains Mono", monospace';
+      ctx.fillText('DIODE: ONE-WAY ENFORCED   |   CIPHER: AES-256-GCM + ML-KEM-1024', 18, h - 18);
+    }
+
+    let lastFrameTime = performance.now();
+    function animateReels(now) {
+      const dt = (now - lastFrameTime) / 1000;
+      lastFrameTime = now;
+
+      [1, 2].forEach(id => {
+        const r = reels[id];
+        if (r.playing) {
+          r.progress = (r.progress + dt / r.duration) % 1;
+          document.getElementById(`reel${id}Scrub`).value = Math.floor(r.progress * 1000);
+        }
+        const secs = Math.floor(r.progress * r.duration);
+        document.getElementById(`reel${id}Time`).textContent = `00:${String(secs).padStart(2, '0')} / 00:12`;
+
+        const canvas = document.getElementById(`reel${id}Canvas`);
+        if (canvas.width !== canvas.offsetWidth || canvas.height !== canvas.offsetHeight) {
+          canvas.width = canvas.offsetWidth;
+          canvas.height = canvas.offsetHeight;
+        }
+        const ctx = canvas.getContext('2d');
+        if (id === 1) drawReel1(ctx, canvas.width, canvas.height, r.progress);
+        else drawReel2(ctx, canvas.width, canvas.height, r.progress);
+      });
+
+      requestAnimationFrame(animateReels);
+    }
+    requestAnimationFrame(animateReels);
+
+    // -----------------------------------------------------------------------
+    // 4. CHART 1: TCB COMPARISON BAR CHART
+    // -----------------------------------------------------------------------
+    const tcbDatasets = {
+      loc: {
+        subtitle: 'Lines of code executing with unrestricted hardware privilege.',
+        items: [
+          { name: 'Standard Linux Kernel', val: '~30,000,000 LOC', pct: 100, color: 'from-rose-700 to-rose-500', text: 'text-rose-400' },
+          { name: 'Hardened Linux + LSM', val: '~30,200,000 LOC', pct: 100, color: 'from-amber-700 to-amber-500', text: 'text-amber-400' },
+          { name: 'HISAR (seL4 Kernel)', val: '~10,000 LOC (Proven)', pct: 4, color: 'from-cyber-600 to-cyber-400', text: 'text-cyber-400' }
+        ]
+      },
+      drivers: {
+        subtitle: 'Unverified C device drivers executing inside kernel address space.',
+        items: [
+          { name: 'Standard Linux Kernel', val: '3,500+ Ring-0 C Drivers', pct: 100, color: 'from-rose-700 to-rose-500', text: 'text-rose-400' },
+          { name: 'Hardened Linux + LSM', val: '3,500+ Ring-0 C Drivers', pct: 100, color: 'from-amber-700 to-amber-500', text: 'text-amber-400' },
+          { name: 'HISAR (sDDF Rust)', val: '0 Ring-0 Drivers (IOMMU Isolated)', pct: 2, color: 'from-cyber-600 to-cyber-400', text: 'text-cyber-400' }
+        ]
+      }
+    };
+
+    function setTcbMode(mode) {
+      const data = tcbDatasets[mode];
+      document.getElementById('tcbSubtitle').textContent = data.subtitle;
+      const container = document.getElementById('tcbBarsContainer');
+
+      container.innerHTML = data.items.map(item => `
+        <div>
+          <div class="flex justify-between text-xs font-mono mb-1.5">
+            <span class="text-slate-200 font-semibold">${item.name}</span>
+            <span class="${item.text} font-bold">${item.val}</span>
+          </div>
+          <div class="w-full h-3 bg-obsidian rounded-full overflow-hidden border border-slate-800">
+            <div class="h-full bg-gradient-to-r ${item.color} rounded-full transition-all duration-700" style="width: ${item.pct}%;"></div>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('tcbBtnLoc').className = mode === 'loc'
+        ? 'px-2.5 py-1 rounded bg-cyber-500/20 text-cyber-300 font-semibold'
+        : 'px-2.5 py-1 rounded text-slate-400 hover:text-white';
+      document.getElementById('tcbBtnDrv').className = mode === 'drivers'
+        ? 'px-2.5 py-1 rounded bg-cyber-500/20 text-cyber-300 font-semibold'
+        : 'px-2.5 py-1 rounded text-slate-400 hover:text-white';
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. CHART 2: LIVE ANIMATED TELEMETRY LINE CHART
+    // -----------------------------------------------------------------------
+    let telemetryProfile = 'normal';
+    const telemetryHistory = Array.from({ length: 48 }, () => 84);
+
+    function setTelemetryProfile(profile) {
+      telemetryProfile = profile;
+      document.querySelectorAll('.tel-btn').forEach(b => {
+        b.className = 'tel-btn px-2.5 py-1.5 rounded-lg bg-obsidian text-slate-400 border border-slate-800 hover:text-white';
+      });
+      const active = document.getElementById(`telBtn-${profile}`);
+      active.className = 'tel-btn px-2.5 py-1.5 rounded-lg bg-cyber-500/20 text-cyber-300 border border-cyber-500/40';
+
+      if (profile === 'normal') {
+        document.getElementById('readoutIpc').textContent = '0.84 µs';
+        document.getElementById('readoutThroughput').textContent = '860 Mbps';
+        document.getElementById('readoutIsolation').textContent = '0 LEAKS • INTACT';
+      } else if (profile === 'burst') {
+        document.getElementById('readoutIpc').textContent = '0.91 µs';
+        document.getElementById('readoutThroughput').textContent = '940 Mbps (94%)';
+        document.getElementById('readoutIsolation').textContent = 'MCS BUDGET BOUNDED';
+      } else {
+        document.getElementById('readoutIpc').textContent = '0.86 µs';
+        document.getElementById('readoutThroughput').textContent = '855 Mbps';
+        document.getElementById('readoutIsolation').textContent = 'FAULT CONTAINED • 0 LEAKS';
+      }
+    }
+
+    function initTelemetryChart() {
+      const canvas = document.getElementById('telemetryChartCanvas');
+      const ctx = canvas.getContext('2d');
+
+      setInterval(() => {
+        let base = 85;
+        if (telemetryProfile === 'burst') base = 94;
+        if (telemetryProfile === 'fault') base = 82;
+        const jitter = (Math.random() - 0.5) * 4;
+        telemetryHistory.push(Math.max(40, Math.min(99, base + jitter)));
+        telemetryHistory.shift();
+      }, 220);
+
+      function renderChart() {
+        if (canvas.width !== canvas.offsetWidth || canvas.height !== canvas.offsetHeight) {
+          canvas.width = canvas.offsetWidth;
+          canvas.height = canvas.offsetHeight;
+        }
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        // Horizontal grid lines
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.1)';
+        ctx.lineWidth = 1;
+        [0.25, 0.5, 0.75].forEach(ratio => {
+          ctx.beginPath();
+          ctx.moveTo(0, h * ratio);
+          ctx.lineTo(w, h * ratio);
+          ctx.stroke();
+        });
+
+        // Area fill & emerald line
+        const stepX = w / (telemetryHistory.length - 1);
+        ctx.beginPath();
+        telemetryHistory.forEach((val, idx) => {
+          const x = idx * stepX;
+          const y = h - (val / 105) * h;
+          if (idx === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+
+        ctx.strokeStyle = telemetryProfile === 'fault' ? '#34D399' : '#10B981';
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        ctx.lineTo(w, h);
+        ctx.lineTo(0, h);
+        ctx.closePath();
+        const grad = ctx.createLinearGradient(0, 0, 0, h);
+        grad.addColorStop(0, 'rgba(16, 185, 129, 0.28)');
+        grad.addColorStop(1, 'rgba(16, 185, 129, 0.0)');
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        // Fault Injection Marker Pulse
+        if (telemetryProfile === 'fault') {
+          ctx.fillStyle = 'rgba(244, 63, 94, 0.9)';
+          ctx.font = 'bold 10px "JetBrains Mono", monospace';
+          ctx.fillText('TIER-3 FAULT INJECTED -> CLASSIFIED IPC UNAFFECTED', 14, 22);
+        } else {
+          ctx.fillStyle = '#6EE7B7';
+          ctx.font = '10px "JetBrains Mono", monospace';
+          ctx.fillText('GUARD LINE-RATE EFFICIENCY (%) • ZERO-COPY sDDF QUEUES', 14, 22);
+        }
+
+        requestAnimationFrame(renderChart);
+      }
+      renderChart();
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. COMPACT 6-LAYER ARCHITECTURE INSPECTOR
+    // -----------------------------------------------------------------------
+    const layers = [
+      { num: 5, name: 'Partitions & Cross-Domain Guards', priv: 'User Mode • Confined', spec: 'Classified-A, Unclassified, and schema-validating guards. Zero shared mutable memory across boundaries.' },
+      { num: 4, name: 'System Services (Rust + sDDF)', priv: 'User Mode • Confined', spec: 'Isolated device drivers with IOMMU DMA bounds, copy-on-write encrypted storage, and per-domain network stacks.' },
+      { num: 3, name: 'Trusted Services (TCB Tier 2)', priv: 'User Mode • Selective Proof', spec: 'Root task capability allocator, Tier-2 signature/policy verifier, TPM attestation agent, and hybrid PQC crypto service.' },
+      { num: 2, name: 'seL4 Microkernel (TCB Tier 1)', priv: 'Kernel Mode • Proven', spec: 'Pinned ~10k LOC kernel with Isabelle/HOL machine-checked proofs for functional correctness, integrity, and confidentiality.' },
+      { num: 1, name: 'Measured Boot Chain', priv: 'Firmware Privilege', spec: 'Immutable boot ROM, owner-built UEFI, and LMS/XMSS-verified bootloader measuring every stage into TPM PCRs.' },
+      { num: 0, name: 'Vetted Hardware Platform', priv: 'Silicon / Physical', spec: 'ARM64 & RISC-V reference boards with hardware IOMMU, discrete TPM/secure element, and owner-provisioned HSM.' }
+    ];
+
+    let activeLayer = 2;
+    function renderLayers() {
+      document.getElementById('layerButtons').innerHTML = layers.map(l => `
+        <button onclick="selectLayer(${l.num})" class="w-full text-left p-3.5 rounded-xl border transition-all flex items-center justify-between ${
+          l.num === activeLayer ? 'bg-panel border-cyber-500 shadow-emerald-glow' : 'bg-obsidian/80 border-slate-800 hover:border-slate-700'
+        }">
+          <div class="flex items-center gap-3">
+            <span class="font-mono text-xs font-bold px-2 py-1 rounded ${l.num === activeLayer ? 'bg-cyber-500/20 text-cyber-300' : 'bg-slate-900 text-slate-400'}">L0${l.num}</span>
+            <span class="font-bold text-sm text-white">${l.name}</span>
+          </div>
+          <span class="font-mono text-[11px] ${l.num === 1 || l.num === 2 ? 'text-amber-300' : 'text-slate-400'}">${l.priv}</span>
+        </button>
+      `).join('');
+
+      const cur = layers.find(l => l.num === activeLayer);
+      document.getElementById('layerInspector').innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+            <span class="font-mono text-xs font-bold text-cyber-400">LAYER 0${cur.num} SPECIFICATION</span>
+            <span class="font-mono text-xs text-slate-400">${cur.priv}</span>
+          </div>
+          <h3 class="text-xl font-bold text-white">${cur.name}</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">${cur.spec}</p>
+        </div>
+      `;
+    }
+
+    function selectLayer(n) {
+      activeLayer = n;
+      renderLayers();
+    }
+
+    // -----------------------------------------------------------------------
+    // 7. OWNER-SIGNED POLICY GATE SIMULATOR
+    // -----------------------------------------------------------------------
+    const sampleManifest = `component: guard-filter
+hash: sha384:9f84c2...8841e0
+policy_ver: 2026.12
+domain: classified-A
+caps:
+  ipc: guard_in, guard_out
+  network: none
+  cpu_budget: 10%
+sig: ed25519 + ml-dsa-87`;
+
+    const gateResults = {
+      valid: {
+        logs: [
+          '[1] Ed25519 + ML-DSA-87 quorum (3/5) valid.',
+          '[2] SHA-384 matches signed policy v2026.12.',
+          '[3] Root task minted exact CNode IPC caps.'
+        ],
+        verdict: '✓ EXECUTING IN CLASSIFIED-A',
+        color: 'text-cyber-400'
+      },
+      tamper: {
+        logs: [
+          '[1] Computing ELF SHA-384 digest...',
+          '[2] MISMATCH: Binary hash != manifest hash.',
+          '[3] Zero capabilities allocated.'
+        ],
+        verdict: '✕ REJECTED • FAIL-CLOSED (R1/R6)',
+        color: 'text-rose-400'
+      },
+      cap: {
+        logs: [
+          '[1] Runtime call: open_raw_nic_socket()',
+          '[2] seL4 CSpace lookup: NO CAPABILITY.',
+          '[3] Process suspended; alert logged.'
+        ],
+        verdict: '✕ BLOCKED BY seL4 KERNEL (R2)',
+        color: 'text-rose-400'
+      },
+      rollback: {
+        logs: [
+          '[1] Incoming policy version: v2025.04',
+          '[2] TPM monotonic counter: v2026.12',
+          '[3] Downgrade rejected before boot.'
+        ],
+        verdict: '✕ ANTI-ROLLBACK ENFORCED (R8)',
+        color: 'text-amber-400'
+      }
+    };
+
+    function runGateTest(key) {
+      const res = gateResults[key];
+      document.getElementById('gateLogs').innerHTML = res.logs.map(l => `<div class="text-slate-300">${l}</div>`).join('');
+      const v = document.getElementById('gateVerdict');
+      v.textContent = res.verdict;
+      v.className = `mt-4 pt-2.5 border-t border-slate-800 font-bold ${res.color}`;
+
+      document.querySelectorAll('.gate-btn').forEach(b => {
+        b.className = 'gate-btn px-2.5 py-1.5 rounded-lg bg-obsidian text-slate-300 border border-slate-700';
+      });
+      document.getElementById(`gateBtn-${key}`).className = 'gate-btn px-2.5 py-1.5 rounded-lg bg-cyber-500/20 text-cyber-300 border border-cyber-500/50';
+    }
+
+    // -----------------------------------------------------------------------
+    // 8. MODAL CONTROLS & BOOTSTRAP
+    // -----------------------------------------------------------------------
+    function openSpecModal() {
+      const m = document.getElementById('specModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+    function closeSpecModal() {
+      const m = document.getElementById('specModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('manifestSnippet').textContent = sampleManifest;
+      initHeroCanvas();
+      setTcbMode('loc');
+      initTelemetryChart();
+      renderLayers();
+      runGateTest('valid');
+    });
+  </script>
 </body>
 </html>
